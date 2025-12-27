@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fact Generator X</title>
+
+<style>
+:root{
+  --primary:#22d3ee;
+  --secondary:#0ea5e9;
+  --bg:#020617;
+  --card:#0f172a;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+body.hacker{
+  --primary:#22ff55;
+  --secondary:#16a34a;
+  background:black;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top, #020617, #000);
+  font-family:system-ui,Segoe UI,sans-serif;
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.app{
+  width:100%;
+  max-width:480px;
+  padding:32px 22px;
+}
+
+h1{
+  text-align:center;
+  letter-spacing:4px;
+  color:var(--primary);
+}
+
+.subtitle{
+  text-align:center;
+  margin-top:6px;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.card{
+  margin-top:26px;
+  background:rgba(15,23,42,.9);
+  border-radius:22px;
+  padding:26px 22px;
+  box-shadow:0 0 40px rgba(34,211,238,.15);
+}
+
+#fact{
+  min-height:90px;
+  margin-top:20px;
+  font-size:17px;
+  line-height:1.7;
+  text-align:center;
+  font-family:monospace;
+}
+
+.actions{
+  margin-top:18px;
+  display:grid;
+  gap:12px;
+}
+
+button{
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.gen{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#020617;
+}
+
+.copy{
+  background:#020617;
+  color:var(--primary);
+  border:1px solid var(--primary);
+}
+
+.toggle{
+  background:transparent;
+  color:var(--muted);
+  border:1px dashed var(--muted);
+}
+
+.counter{
+  margin-top:16px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.footer{
+  margin-top:26px;
+  text-align:center;
+  font-size:12px;
+  color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <h1>FACT GENERATOR X</h1>
+  <div class="subtitle">Developer Mode Activated</div>
+
+  <div class="card">
+    <button class="gen" onclick="generate()">⚡ Generate Fact</button>
+
+    <div id="fact"></div>
+
+    <div class="actions">
+      <button class="copy" onclick="copy()">📋 Copy</button>
+      <button class="toggle" onclick="toggleMode()">🧪 Toggle Hacker Mode</button>
+    </div>
+
+    <div class="counter" id="count">Generated: 0</div>
+  </div>
+
+  <div class="footer">
+    Built by Ipat • Level X Project
+  </div>
+</div>
+
+<script>
+const facts = [
+  "Gurita memiliki tiga jantung",
+  "Petir lebih panas dari matahari",
+  "ChatGPT dikembangkan oleh OpenAI",
+  "Internet awalnya dibuat untuk militer",
+  "Satu hari di Venus lebih lama dari satu tahun",
+  "AI meniru cara kerja otak manusia",
+  "Password pendek mudah diretas",
+  "Komputer pertama sebesar satu ruangan",
+  "Bulan menjauh dari Bumi tiap tahun",
+  "Manusia bermimpi setiap malam"
+];
+
+let last = -1;
+let total = 0;
+
+function typeText(text){
+  const box = document.getElementById("fact");
+  box.textContent = "";
+  let i = 0;
+  const interval = setInterval(()=>{
+    box.textContent += text[i];
+    i++;
+    if(i >= text.length) clearInterval(interval);
+  }, 30);
+}
+
+function generate(){
+  let i;
+  do{
+    i = Math.floor(Math.random() * facts.length);
+  } while(i === last);
+
+  last = i;
+  total++;
+  typeText(facts[i]);
+  document.getElementById("count").textContent =
+    "Generated: " + total;
+}
+
+function copy(){
+  const text = document.getElementById("fact").textContent;
+  if(!text) return alert("Generate dulu 😅");
+  navigator.clipboard.writeText(text);
+  alert("Copied ⚡");
+}
+
+function toggleMode(){
+  document.body.classList.toggle("hacker");
+}
+</script>
+
+</body>
+</html>
